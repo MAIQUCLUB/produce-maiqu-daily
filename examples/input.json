@@ -1,0 +1,88 @@
+{
+  "title": "工具观察示例",
+  "date_label": "12.08",
+  "issue": "001",
+  "brand_name": "示例编辑部",
+  "subtitle": "演示输入",
+  "selection_note": "结构示例",
+  "next_label": "待定",
+  "source_list": "信源与筛选记录见研究底稿",
+  "editorial_log": {
+    "scope": "样例仅验证生成流程。正式制作时填写实际日期范围和核验时间。",
+    "searches": [
+      {
+        "channel": "产品文档",
+        "query": "示例查询词",
+        "result": "样例模拟核对新功能。"
+      }
+    ],
+    "candidates": [
+      {
+        "title": "工具 A｜示例批量处理功能",
+        "event_date": "2026-12-08",
+        "url": "https://example.com/release",
+        "decision": "入选",
+        "reason": "样例模拟一个有明确上线条件的功能。"
+      },
+      {
+        "title": "工具 B｜示例候选",
+        "event_date": null,
+        "url": "https://example.com/candidate",
+        "decision": "备选",
+        "reason": "尚未核实适用范围。"
+      }
+    ],
+    "strategy": {
+      "selection": "记录功能的适用范围",
+      "writing": "交代改动及条件",
+      "takeaway": "保留能用于实际选型的判断"
+    }
+  },
+  "groups": [
+    {
+      "title": "开发工具",
+      "english": "TOOLS",
+      "icon": "fas:code",
+      "items": [
+        {
+          "title": "工具 A｜示例批量处理功能",
+          "body": "示例条目。正式稿应交代功能处理什么、在哪里可用及有什么限制。",
+          "direction": "流程工具",
+          "takeaway": "批量操作适合能等待的重复任务，先确认最晚何时能回收结果。",
+          "source": "示例 · 12.08",
+          "event_date": "2026-12-08",
+          "url": "https://example.com/release",
+          "research": {
+            "application": "以批量处理重复输入为例。",
+            "evidence": "样例模拟说明适用任务及等待窗口。",
+            "comparison": "正式使用时比较标准队列和批量队列。",
+            "cost": "按核验价格填写。",
+            "boundary": "当前内容是填写演示。",
+            "student_value": "了解使用条件和交付时间。",
+            "frontier": "正式使用时填写同类公开实现的能力和条件。",
+            "adoption": "样例未填真实采用数据。",
+            "outlook": "核对实际完成时间及失败处理。",
+            "takeaway_basis": "假如不同队列的交付时间不同，可按任务截止时间判断哪种适用。",
+            "research_urls": [
+              "https://example.com/docs"
+            ],
+            "source_notes": [
+              {
+                "url": "https://example.com/release",
+                "role": "示例发布",
+                "verified_at": "2026-12-08",
+                "supports": "演示正式日记录"
+              },
+              {
+                "url": "https://example.com/docs",
+                "role": "示例文档",
+                "verified_at": "2026-12-08",
+                "supports": "演示支持内容"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

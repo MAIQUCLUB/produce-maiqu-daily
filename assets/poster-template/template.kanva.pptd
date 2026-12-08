@@ -1,0 +1,35 @@
+version: v2
+title: 科技简报模板
+size:
+- 1080
+- 1920
+customFonts:
+- family: MiSans
+  src: https://statics.kimi.ai/neo-design-static/p-font/MiSans.ttf
+- family: 思源宋体
+  src: https://statics.kimi.ai/neo-design-static/p-font/思源宋体.ttf
+- family: 站酷文艺体
+  src: https://statics.kimi.ai/neo-design-static/p-font/站酷文艺体.ttf
+theme:
+  colors:
+    paper: '#F7F3E9'
+    ink: '#1E2430'
+    green: '#0B4237'
+    blue: '#2D4FB3'
+    muted: '#6E716B'
+    red: '#B7503F'
+    yellow: '#E6B94D'
+    line: '#D4D0C4'
+    white: '#FFFFFF'
+    paleBlue: '#E8EDF7'
+    paleGreen: '#E3ECE6'
+    paleYellow: '#F4E7B2'
+    softBlue: '#DDE7F4'
+    softGreen: '#E0EBE4'
+    gold: '#986A24'
+    tintBlue: '#E5EBFA'
+    tintGreen: '#E2EEE7'
+    tintRed: '#F6E7E1'
+    tintGold: '#F3EAD2'
+pages:
+- pages/2026-12-07_soft_tech.page

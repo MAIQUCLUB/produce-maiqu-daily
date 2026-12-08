@@ -1,0 +1,349 @@
+pageType: content
+background:
+  type: solid
+  color: $paper
+elements:
+- elementId: brand-logo
+  elementType: image
+  bounds:
+  - 56
+  - 36
+  - 64
+  - 50
+  src: media/logo.png
+  fit:
+    mode: contain
+- elementId: brand-name
+  elementType: text
+  bounds:
+  - 136
+  - 47
+  - 400
+  - 28
+  content:
+    text: 科技编辑部
+    fontSize: 19
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+    bold: true
+- elementId: issue
+  elementType: text
+  bounds:
+  - 810
+  - 49
+  - 218
+  - 24
+  content:
+    text: DAILY BRIEF
+    fontSize: 17
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+    bold: true
+    letterSpacing: 1.2
+- elementId: main-title
+  elementType: text
+  bounds:
+  - 56
+  - 108
+  - 740
+  - 76
+  content:
+    text: 软科技日报
+    fontSize: 60
+    color: $green
+    fontFamily: 思源宋体
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+    bold: true
+- elementId: date-marker
+  elementType: shape
+  bounds:
+  - 48
+  - 199
+  - 320
+  - 56
+  shapeName: rect
+  fill:
+    type: solid
+    color: $tintGreen
+  rotation: -1
+- elementId: date
+  elementType: text
+  bounds:
+  - 56
+  - 190
+  - 320
+  - 62
+  content:
+    text: ''
+    fontSize: 43
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+    bold: true
+- elementId: header-subtitle
+  elementType: text
+  bounds:
+  - 398
+  - 209
+  - 420
+  - 32
+  content:
+    text: 应用、效果与选型
+    fontSize: 21
+    color: $green
+    fontFamily: 站酷文艺体
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+    bold: true
+- elementId: subtitle-rule
+  elementType: line
+  bounds:
+  - 398
+  - 248
+  - 170
+  - 2
+  viewBox:
+  - 170
+  - 2
+  points: 0,1 170,1
+  curve: sharp
+  border:
+    style: solid
+    width: 1.4
+    color: $green
+- elementId: subtitle-star
+  elementType: icon
+  bounds:
+  - 580
+  - 239
+  - 15
+  - 15
+  iconName: fas:star
+  fill:
+    type: solid
+    color: $green
+  rotation: 12
+- elementId: selection-note
+  elementType: text
+  bounds:
+  - 56
+  - 264
+  - 920
+  - 26
+  content:
+    text: 第 001 期
+    fontSize: 18
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: header-seal
+  elementType: shape
+  bounds:
+  - 830
+  - 68
+  - 188
+  - 150
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $tintGreen
+  border:
+    style: solid
+    width: 1.4
+    color: $green
+- elementId: header-theme-icon
+  elementType: icon
+  bounds:
+  - 918
+  - 68
+  - 30
+  - 30
+  iconName: fas:code
+  fill:
+    type: solid
+    color: $green
+- elementId: header-count
+  elementType: text
+  bounds:
+  - 844
+  - 102
+  - 160
+  - 68
+  content:
+    text: '12'
+    fontSize: 64
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1
+    align:
+    - center
+    - middle
+    wrap: false
+    bold: true
+- elementId: header-count-note
+  elementType: text
+  bounds:
+  - 884
+  - 181
+  - 96
+  - 22
+  content:
+    text: 条精选
+    fontSize: 15
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: header-star-left
+  elementType: icon
+  bounds:
+  - 818
+  - 72
+  - 18
+  - 18
+  iconName: fas:star
+  fill:
+    type: solid
+    color: $green
+  rotation: -12
+- elementId: header-star-right
+  elementType: icon
+  bounds:
+  - 1006
+  - 176
+  - 14
+  - 14
+  iconName: fas:circle
+  fill:
+    type: solid
+    color: $green
+- elementId: header-rule
+  elementType: line
+  bounds:
+  - 56
+  - 302
+  - 968
+  - 2
+  viewBox:
+  - 968
+  - 2
+  points: 0,1 968,1
+  curve: sharp
+  border:
+    style: solid
+    width: 2
+    color: $green
+- elementId: footer-rule
+  elementType: line
+  bounds:
+  - 56
+  - 1720
+  - 968
+  - 2
+  viewBox:
+  - 968
+  - 2
+  points: 0,1 968,1
+  curve: sharp
+  border:
+    style: solid
+    width: 1
+    color: $line
+- elementId: footer-rule-accent
+  elementType: line
+  bounds:
+  - 56
+  - 1725
+  - 118
+  - 2
+  viewBox:
+  - 118
+  - 2
+  points: 0,1 118,1
+  curve: sharp
+  border:
+    style: solid
+    width: 2
+    color: $green
+- elementId: footer-brand
+  elementType: text
+  bounds:
+  - 56
+  - 1744
+  - 420
+  - 26
+  content:
+    text: 科技编辑部
+    fontSize: 17
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+    bold: true
+- elementId: footer-next
+  elementType: text
+  bounds:
+  - 580
+  - 1744
+  - 444
+  - 26
+  content:
+    text: 下期 · 待定
+    fontSize: 17
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+    bold: true
+- elementId: source-list
+  elementType: text
+  bounds:
+  - 56
+  - 1790
+  - 968
+  - 68
+  content:
+    text: 原文和核验记录见研究底稿
+    fontSize: 15
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.35
+    align:
+    - left
+    - top
+    wrap: true
