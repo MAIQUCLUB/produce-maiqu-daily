@@ -72,25 +72,25 @@ elements:
   elementType: shape
   bounds:
   - 48
-  - 199
+  - 197
   - 320
-  - 56
+  - 57
   shapeName: rect
   fill:
     type: solid
-    color: $tintGreen
+    color: $paleBlue
   rotation: -1
 - elementId: date
   elementType: text
   bounds:
   - 56
-  - 190
-  - 320
-  - 62
+  - 204
+  - 304
+  - 43
   content:
     text: ''
-    fontSize: 43
-    color: $green
+    fontSize: 29
+    color: '#365483'
     fontFamily: MiSans
     lineHeight: 1.3
     align:

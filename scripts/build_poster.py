@@ -2,8 +2,10 @@ from pathlib import Path
 import argparse
 import copy
 import datetime as dt
+import html
 import json
 import math
+import re
 import shutil
 
 import yaml
@@ -187,6 +189,18 @@ def validate_editorial(data, count):
         required_urls = {item["url"], *research["research_urls"]}
         if not required_urls <= logged_urls or any(not url.startswith("https://") for url in logged_urls):
             raise ValueError(f"第 {index} 条须为原始和补充 HTTPS 来源记录核验日期及依据")
+        review = research.get("takeaway_review")
+        if review is not None:
+            if not isinstance(review, dict):
+                raise ValueError(f"第 {index} 条蓝字复盘须是对象")
+            require_text(review.get("decision"), f"第 {index} 条蓝字复盘判断")
+            if "before" in review:
+                require_text(review["before"], f"第 {index} 条原蓝字")
+            used = review.get("evidence_urls")
+            if not isinstance(used, list) or not used or any(
+                not isinstance(url, str) or url not in logged_urls for url in used
+            ):
+                raise ValueError(f"第 {index} 条蓝字须引用已记录的核验来源")
 
 
 def validate(data):
@@ -293,6 +307,13 @@ def write_research_notes(data, output):
             if log is not None:
                 for key, label in DEEP_RESEARCH.items():
                     lines.append(f'- **{label}**｜{research[key]}')
+                review = research.get("takeaway_review")
+                if review is not None:
+                    if "before" in review:
+                        lines.append(f'- **原蓝字**｜{review["before"]}')
+                    lines.append(f'- **蓝字复盘**｜{review["decision"]}')
+                    evidence_links = " · ".join(f"<{url}>" for url in review["evidence_urls"])
+                    lines.append(f"- **蓝字直接依据**｜{evidence_links}")
                 lines.append("- **核验来源**")
                 for note in research["source_notes"]:
                     article_date = f' · 发布 {note["article_date"]}' if note.get("article_date") else ""
@@ -366,13 +387,18 @@ def build(data, output):
             )
             takeaway_y = y + paragraph_height + 2
             rule_y = takeaway_y + 25
+            source_text = item["source"]
+            source_date = re.fullmatch(r"(.*?)\s+·\s+(\d{2}\.\d{2})", source_text)
+            if source_date:
+                source_name, date_label = source_date.groups()
+                source_text = f'<p>{html.escape(source_name)} · <strong style="color:#365483">{date_label}</strong></p>'
             elements.extend([
                 ellipse(f"story-{index:02d}-badge", [52, y + 2, 28, 28], ACCENT),
                 # 用富文本显式保留前导零，避免 YAML 将 08、09 当成数字解析。
                 text(f"story-{index:02d}-index", [52, y + 7, 28, 18], f"<p>{index:02d}</p>", 13, "$white", True, align="center", wrap=False),
                 text(f"story-{index:02d}-paragraph", [112, y, BODY_WIDTH, paragraph_height], paragraph, 20, "$ink", lh=1.28),
                 text(f"story-{index:02d}-takeaway", [112, takeaway_y, 640, 21], takeaway, 16, ACCENT, wrap=False),
-                text(f"story-{index:02d}-source", [772, takeaway_y + 2, 196, 19], item["source"], 14, "$muted", align="right", wrap=False),
+                text(f"story-{index:02d}-source", [772, takeaway_y + 2, 196, 19], source_text, 14, "$muted", align="right", wrap=False),
                 hline(f"story-{index:02d}-rule", 112, rule_y, 912, "$line", 0.8),
             ])
             layout_log.append((index, item["event_date"], lines, rule_y))
