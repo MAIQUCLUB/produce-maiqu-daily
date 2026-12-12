@@ -2,10 +2,8 @@ from pathlib import Path
 import argparse
 import copy
 import datetime as dt
-import html
 import json
 import math
-import re
 import shutil
 
 import yaml
@@ -174,7 +172,7 @@ def validate_editorial(data, count):
     selected_titles = sorted(row["title"] for row in candidates if row["decision"] == "入选")
     if selected_titles != published_titles:
         raise ValueError("筛选记录中的入选候选须与成稿条目一一对应")
-    if "软科技" in data["title"]:
+    if "软科技" in data["title"] and data.get("layout") != "magazine-004":
         expected_groups = ["国际前沿", "国内前沿"]
         if count != 12 or sorted(group["title"] for group in data["groups"]) != sorted(expected_groups):
             raise ValueError("软科技正刊须有国际前沿、国内前沿两栏，共 12 条")
@@ -204,8 +202,6 @@ def validate_editorial(data, count):
 
 
 def validate(data):
-    if "brand_name" in data:
-        require_text(data["brand_name"], "brand_name")
     for key in ["title", "date_label", "issue", "subtitle", "selection_note", "next_label", "source_list"]:
         require_text(data.get(key), key)
     if not str(data["issue"]).isdigit():
@@ -244,7 +240,8 @@ def validate(data):
             urls = research["research_urls"]
             if not isinstance(urls, list) or not urls or any(not isinstance(url, str) or not url.startswith("https://") for url in urls):
                 raise ValueError(f"第 {count} 条 research_urls 必须是非空 HTTPS 数组")
-            story_metrics(item)
+            if data.get("layout") != "magazine-004":
+                story_metrics(item)
     if count > 14:
         raise ValueError("单页最多容纳 14 条；请减少条目或重新设计版面")
     if "editorial_log" in data:
@@ -263,12 +260,14 @@ def write_editorial_log(lines, log):
     lines.extend(["", "## 本期编辑策略", ""])
     for key, label in EDITORIAL_STRATEGY.items():
         lines.append(f'- **{label}**｜{log["strategy"][key]}')
+    if log.get("limitations"):
+        lines.extend(["", "### 本轮证据限制", "", log["limitations"]])
     lines.extend(["", "## 逐条研究", ""])
 
 
 def write_research_notes(data, output):
     lines = [
-        f'# {data.get("brand_name", "科技编辑部")} {data["date_label"]} {data["title"]}｜研究底稿',
+        f'# 麦趣社 {data["date_label"]} {data["title"]}｜研究底稿',
         "",
         "> 本文件由生成脚本依据输入中的研究字段生成。发布前仍需回到链接复核，不能把结构化输入当作永久有效的事实。",
         "",
@@ -281,7 +280,9 @@ def write_research_notes(data, output):
             "## 目录", "",
             "- [本期检索与筛选](#本期检索与筛选)",
             "- [本期编辑策略](#本期编辑策略)",
-            "- [逐条研究](#逐条研究)", "",
+            "- [逐条研究](#逐条研究)",
+            *(["- [配图与版式记录](#配图与版式记录)"] if data.get("layout") == "magazine-004" else []), "",
+            '<div style="page-break-after: always"></div>', "",
         ])
         write_editorial_log(lines, log)
     index = 1
@@ -351,8 +352,6 @@ def build(data, output):
     header = [copy.deepcopy(by_id[eid]) for eid in HEADER_IDS]
     footer = [copy.deepcopy(by_id[eid]) for eid in FOOTER_IDS]
     header_by_id = {element["elementId"]: element for element in header}
-    brand = data.get("brand_name", "科技编辑部")
-    header_by_id["brand-name"]["content"]["text"] = brand
     header_by_id["main-title"]["content"]["text"] = data["title"]
     header_by_id["date"]["content"]["text"] = data["date_label"]
     count_label = data.get("count_label", "前沿")
@@ -362,7 +361,6 @@ def build(data, output):
     if data.get("theme_icon"):
         header_by_id["header-theme-icon"]["iconName"] = data["theme_icon"]
     footer_by_id = {element["elementId"]: element for element in footer}
-    footer_by_id["footer-brand"]["content"]["text"] = brand
     footer_by_id["footer-next"]["content"]["text"] = f'NEXT · {data["next_label"]}'
     footer_by_id["source-list"]["content"]["text"] = data["source_list"]
 
@@ -387,18 +385,13 @@ def build(data, output):
             )
             takeaway_y = y + paragraph_height + 2
             rule_y = takeaway_y + 25
-            source_text = item["source"]
-            source_date = re.fullmatch(r"(.*?)\s+·\s+(\d{2}\.\d{2})", source_text)
-            if source_date:
-                source_name, date_label = source_date.groups()
-                source_text = f'<p>{html.escape(source_name)} · <strong style="color:#365483">{date_label}</strong></p>'
             elements.extend([
                 ellipse(f"story-{index:02d}-badge", [52, y + 2, 28, 28], ACCENT),
                 # 用富文本显式保留前导零，避免 YAML 将 08、09 当成数字解析。
                 text(f"story-{index:02d}-index", [52, y + 7, 28, 18], f"<p>{index:02d}</p>", 13, "$white", True, align="center", wrap=False),
                 text(f"story-{index:02d}-paragraph", [112, y, BODY_WIDTH, paragraph_height], paragraph, 20, "$ink", lh=1.28),
                 text(f"story-{index:02d}-takeaway", [112, takeaway_y, 640, 21], takeaway, 16, ACCENT, wrap=False),
-                text(f"story-{index:02d}-source", [772, takeaway_y + 2, 196, 19], source_text, 14, "$muted", align="right", wrap=False),
+                text(f"story-{index:02d}-source", [772, takeaway_y + 2, 196, 19], item["source"], 14, "$muted", align="right", wrap=False),
                 hline(f"story-{index:02d}-rule", 112, rule_y, 912, "$line", 0.8),
             ])
             layout_log.append((index, item["event_date"], lines, rule_y))
@@ -416,7 +409,7 @@ def build(data, output):
     page_path.write_text(yaml.safe_dump(page, allow_unicode=True, sort_keys=False, width=1200), encoding="utf-8")
 
     main = yaml.safe_load(main_path.read_text(encoding="utf-8"))
-    main["title"] = f'{brand} · {data["date_label"]} {data["title"]}｜{data["subtitle"]} {story_count} 条'
+    main["title"] = f'麦趣社 · {data["date_label"]} {data["title"]}｜{data["subtitle"]} {story_count} 条'
     main["pages"] = ["pages/daily.page"]
     main["size"][1] += extra_height
     main_path.write_text(yaml.safe_dump(main, allow_unicode=True, sort_keys=False, width=1200), encoding="utf-8")
@@ -430,14 +423,19 @@ def build(data, output):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="依据已研究并核验的 JSON 内容生成竖屏日报")
+    parser = argparse.ArgumentParser(description="依据已研究并核验的 JSON 内容生成麦趣社竖屏日报")
     parser.add_argument("--input", required=True, help="符合 input-schema.md 的 JSON 文件")
     parser.add_argument("--output", required=True, help="输出目录")
+    parser.add_argument("--font", help="可选 MiSans 字体路径，用于 magazine-004 精确测量")
     args = parser.parse_args()
     input_path = Path(args.input).resolve()
     output = Path(args.output).resolve()
     data = json.loads(input_path.read_text(encoding="utf-8"))
-    build(data, output)
+    if data.get("layout") == "magazine-004":
+        from build_magazine import build as build_magazine
+        build_magazine(data, output, input_path.parent, args.font)
+    else:
+        build(data, output)
 
 
 if __name__ == "__main__":

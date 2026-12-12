@@ -1,7 +1,9 @@
 pageType: content
 background:
-  type: solid
-  color: $paper
+  type: image
+  src: media/rotation_paper.png
+  fit:
+    mode: cover
 elements:
 - elementId: brand-logo
   elementType: image
@@ -21,7 +23,7 @@ elements:
   - 400
   - 28
   content:
-    text: 科技编辑部
+    text: 每日科技编辑部
     fontSize: 19
     color: $green
     fontFamily: MiSans
@@ -72,25 +74,25 @@ elements:
   elementType: shape
   bounds:
   - 48
-  - 197
+  - 199
   - 320
-  - 57
+  - 56
   shapeName: rect
   fill:
     type: solid
-    color: $paleBlue
+    color: $tintGreen
   rotation: -1
 - elementId: date
   elementType: text
   bounds:
   - 56
-  - 204
-  - 304
-  - 43
+  - 190
+  - 320
+  - 62
   content:
-    text: ''
-    fontSize: 29
-    color: '#365483'
+    text: 12.03—12.07
+    fontSize: 43
+    color: $green
     fontFamily: MiSans
     lineHeight: 1.3
     align:
@@ -106,7 +108,7 @@ elements:
   - 420
   - 32
   content:
-    text: 应用、效果与选型
+    text: 12 条前沿 · 应用研究版
     fontSize: 21
     color: $green
     fontFamily: 站酷文艺体
@@ -152,7 +154,7 @@ elements:
   - 920
   - 26
   content:
-    text: 第 001 期
+    text: 第 003 期｜国内外前沿技术｜实践启发基于应用与趋势证据
     fontSize: 18
     color: $muted
     fontFamily: MiSans
@@ -262,6 +264,1396 @@ elements:
     style: solid
     width: 2
     color: $green
+- elementId: group-1-wash
+  elementType: shape
+  bounds:
+  - 40
+  - 318
+  - 1000
+  - 62
+  shapeName: rect
+  fill:
+    type: solid
+    color: $tintGreen
+- elementId: group-1-edge
+  elementType: shape
+  bounds:
+  - 40
+  - 318
+  - 6
+  - 62
+  shapeName: rect
+  fill:
+    type: solid
+    color: $green
+- elementId: group-1-icon
+  elementType: icon
+  bounds:
+  - 56
+  - 330
+  - 28
+  - 28
+  iconName: fas:globe
+  fill:
+    type: solid
+    color: $green
+- elementId: group-1-number
+  elementType: text
+  bounds:
+  - 96
+  - 326
+  - 62
+  - 40
+  content:
+    text: '01'
+    fontSize: 32
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+    bold: true
+- elementId: group-1-title
+  elementType: text
+  bounds:
+  - 166
+  - 328
+  - 340
+  - 38
+  content:
+    text: 国际前沿与新动态
+    fontSize: 27
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+    bold: true
+- elementId: group-1-english
+  elementType: text
+  bounds:
+  - 520
+  - 338
+  - 280
+  - 22
+  content:
+    text: GLOBAL · 12.04—12.07
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: group-1-count
+  elementType: text
+  bounds:
+  - 814
+  - 336
+  - 210
+  - 24
+  content:
+    text: 8 条
+    fontSize: 17
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: group-1-rule
+  elementType: line
+  bounds:
+  - 56
+  - 376
+  - 968
+  - 2
+  viewBox:
+  - 968
+  - 2
+  points: 0,1 968,1
+  curve: sharp
+  border:
+    style: solid
+    width: 1.5
+    color: $green
+- elementId: story-01-badge
+  elementType: shape
+  bounds:
+  - 52
+  - 392
+  - 28
+  - 28
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $green
+- elementId: story-01-index
+  elementType: text
+  bounds:
+  - 52
+  - 397
+  - 28
+  - 18
+  content:
+    text: '01'
+    fontSize: 13
+    color: $white
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: story-01-paragraph
+  elementType: text
+  bounds:
+  - 112
+  - 390
+  - 856
+  - 60
+  content:
+    text: <p><span style="font-size:24px;color:$green"><strong>Cursor｜多人接力与 Agent SDK 开放</strong></span><span style="color:$ink">　云端 Agent 支持多人在 Slack、GitHub 等处接力指挥；同日开放 Agent SDK，可把工具、评测与部署写成代码。</span></p>
+    fontSize: 20
+    color: $ink
+    fontFamily: MiSans
+    lineHeight: 1.28
+    align:
+    - left
+    - top
+    wrap: true
+- elementId: story-01-takeaway
+  elementType: text
+  bounds:
+  - 112
+  - 452
+  - 640
+  - 21
+  content:
+    text: <p><span style="color:$blue"><strong>内置Agent｜</strong></span><span style="color:$green">给校园系统封装查询、创建、审批工具，用评测集验证调用。</span></p>
+    fontSize: 16
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: story-01-source
+  elementType: text
+  bounds:
+  - 772
+  - 454
+  - 196
+  - 19
+  content:
+    text: Cursor · 12.07
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: story-01-rule
+  elementType: line
+  bounds:
+  - 112
+  - 477
+  - 912
+  - 2
+  viewBox:
+  - 912
+  - 2
+  points: 0,1 912,1
+  curve: sharp
+  border:
+    style: solid
+    width: 0.8
+    color: $line
+- elementId: story-02-badge
+  elementType: shape
+  bounds:
+  - 52
+  - 492
+  - 28
+  - 28
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $green
+- elementId: story-02-index
+  elementType: text
+  bounds:
+  - 52
+  - 497
+  - 28
+  - 18
+  content:
+    text: '02'
+    fontSize: 13
+    color: $white
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: story-02-paragraph
+  elementType: text
+  bounds:
+  - 112
+  - 490
+  - 856
+  - 60
+  content:
+    text: <p><span style="font-size:24px;color:$green"><strong>OpenAI × Anthropic｜披露密码学弱点</strong></span><span style="color:$ink">　两家公司称，未发布模型测试发现密码学弱点；NIST 后量子标准未受影响、公众无即时威胁，双方已加快后量子迁移。</span></p>
+    fontSize: 20
+    color: $ink
+    fontFamily: MiSans
+    lineHeight: 1.28
+    align:
+    - left
+    - top
+    wrap: true
+- elementId: story-02-takeaway
+  elementType: text
+  bounds:
+  - 112
+  - 552
+  - 640
+  - 21
+  content:
+    text: <p><span style="color:$blue"><strong>安全验证｜</strong></span><span style="color:$green">在授权仓库让 AI 找漏洞，人工复现、修复并回归，统计误报与修复率。</span></p>
+    fontSize: 16
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: story-02-source
+  elementType: text
+  bounds:
+  - 772
+  - 554
+  - 196
+  - 19
+  content:
+    text: OpenAI · 12.06
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: story-02-rule
+  elementType: line
+  bounds:
+  - 112
+  - 577
+  - 912
+  - 2
+  viewBox:
+  - 912
+  - 2
+  points: 0,1 912,1
+  curve: sharp
+  border:
+    style: solid
+    width: 0.8
+    color: $line
+- elementId: story-03-badge
+  elementType: shape
+  bounds:
+  - 52
+  - 592
+  - 28
+  - 28
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $green
+- elementId: story-03-index
+  elementType: text
+  bounds:
+  - 52
+  - 597
+  - 28
+  - 18
+  content:
+    text: '03'
+    fontSize: 13
+    color: $white
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: story-03-paragraph
+  elementType: text
+  bounds:
+  - 112
+  - 590
+  - 856
+  - 60
+  content:
+    text: <p><span style="font-size:24px;color:$green"><strong>CEO Bench｜AI 做真实公司工作仍易踩坑</strong></span><span style="color:$ink">　模拟公司包含 1100 多份财务、合同和协作文件；六个前沿模型公开测试最高约 41 分，且都至少踩中一次诚信陷阱。</span></p>
+    fontSize: 20
+    color: $ink
+    fontFamily: MiSans
+    lineHeight: 1.28
+    align:
+    - left
+    - top
+    wrap: true
+- elementId: story-03-takeaway
+  elementType: text
+  bounds:
+  - 112
+  - 652
+  - 640
+  - 21
+  content:
+    text: <p><span style="color:$blue"><strong>业务评测｜</strong></span><span style="color:$green">搭建含冲突数据的模拟公司，按证据、口径与诚信评分，留下失败案例集。</span></p>
+    fontSize: 16
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: story-03-source
+  elementType: text
+  bounds:
+  - 772
+  - 654
+  - 196
+  - 19
+  content:
+    text: NeurIPS · 12.06
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: story-03-rule
+  elementType: line
+  bounds:
+  - 112
+  - 677
+  - 912
+  - 2
+  viewBox:
+  - 912
+  - 2
+  points: 0,1 912,1
+  curve: sharp
+  border:
+    style: solid
+    width: 0.8
+    color: $line
+- elementId: story-04-badge
+  elementType: shape
+  bounds:
+  - 52
+  - 692
+  - 28
+  - 28
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $green
+- elementId: story-04-index
+  elementType: text
+  bounds:
+  - 52
+  - 697
+  - 28
+  - 18
+  content:
+    text: '04'
+    fontSize: 13
+    color: $white
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: story-04-paragraph
+  elementType: text
+  bounds:
+  - 112
+  - 690
+  - 856
+  - 60
+  content:
+    text: <p><span style="font-size:24px;color:$green"><strong>J.P. Morgan｜金融研究 Agent 先核对证据</strong></span><span style="color:$ink">　机构客户使用的 AI Search 串联研究、行情与财务数据，回答会展示工具和证据，并对数值、日期、引用逐项测试。</span></p>
+    fontSize: 20
+    color: $ink
+    fontFamily: MiSans
+    lineHeight: 1.28
+    align:
+    - left
+    - top
+    wrap: true
+- elementId: story-04-takeaway
+  elementType: text
+  bounds:
+  - 112
+  - 752
+  - 640
+  - 21
+  content:
+    text: <p><span style="color:$blue"><strong>可信研究｜</strong></span><span style="color:$green">让每个数字绑定原文与日期，无证据就拒答，并统计引用准确率。</span></p>
+    fontSize: 16
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: story-04-source
+  elementType: text
+  bounds:
+  - 772
+  - 754
+  - 196
+  - 19
+  content:
+    text: NeurIPS · 12.06
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: story-04-rule
+  elementType: line
+  bounds:
+  - 112
+  - 777
+  - 912
+  - 2
+  viewBox:
+  - 912
+  - 2
+  points: 0,1 912,1
+  curve: sharp
+  border:
+    style: solid
+    width: 0.8
+    color: $line
+- elementId: story-05-badge
+  elementType: shape
+  bounds:
+  - 52
+  - 792
+  - 28
+  - 28
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $green
+- elementId: story-05-index
+  elementType: text
+  bounds:
+  - 52
+  - 797
+  - 28
+  - 18
+  content:
+    text: '05'
+    fontSize: 13
+    color: $white
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: story-05-paragraph
+  elementType: text
+  bounds:
+  - 112
+  - 790
+  - 856
+  - 60
+  content:
+    text: <p><span style="font-size:24px;color:$green"><strong>Shopify Tangle｜把 AI 实验过程管起来</strong></span><span style="color:$ink">　NeurIPS 现场演示这款开源工具：用拖拽组件搭建训练和评估流程，保存运行图、日志与产物，并复用已有缓存。</span></p>
+    fontSize: 20
+    color: $ink
+    fontFamily: MiSans
+    lineHeight: 1.28
+    align:
+    - left
+    - top
+    wrap: true
+- elementId: story-05-takeaway
+  elementType: text
+  bounds:
+  - 112
+  - 852
+  - 640
+  - 21
+  content:
+    text: <p><span style="color:$blue"><strong>自动科研｜</strong></span><span style="color:$green">把训练实验拆成组件，让 Agent 跑对照，保存日志、缓存与最佳结果。</span></p>
+    fontSize: 16
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: story-05-source
+  elementType: text
+  bounds:
+  - 772
+  - 854
+  - 196
+  - 19
+  content:
+    text: Shopify / NeurIPS · 12.06
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: story-05-rule
+  elementType: line
+  bounds:
+  - 112
+  - 877
+  - 912
+  - 2
+  viewBox:
+  - 912
+  - 2
+  points: 0,1 912,1
+  curve: sharp
+  border:
+    style: solid
+    width: 0.8
+    color: $line
+- elementId: story-06-badge
+  elementType: shape
+  bounds:
+  - 52
+  - 892
+  - 28
+  - 28
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $green
+- elementId: story-06-index
+  elementType: text
+  bounds:
+  - 52
+  - 897
+  - 28
+  - 18
+  content:
+    text: '06'
+    fontSize: 13
+    color: $white
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: story-06-paragraph
+  elementType: text
+  bounds:
+  - 112
+  - 890
+  - 856
+  - 60
+  content:
+    text: <p><span style="font-size:24px;color:$green"><strong>Intel｜让机器人发现失败并重试</strong></span><span style="color:$ink">　现场用低成本机械臂演示：视觉模型判断每步是否成功，失败时由明确规则重置重试，并把策略、监督和控制分到不同芯片。</span></p>
+    fontSize: 20
+    color: $ink
+    fontFamily: MiSans
+    lineHeight: 1.28
+    align:
+    - left
+    - top
+    wrap: true
+- elementId: story-06-takeaway
+  elementType: text
+  bounds:
+  - 112
+  - 952
+  - 640
+  - 21
+  content:
+    text: <p><span style="color:$blue"><strong>故障恢复｜</strong></span><span style="color:$green">在仿真或低成本机械臂中制造失败，比较检测与重试前后的成功率。</span></p>
+    fontSize: 16
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: story-06-source
+  elementType: text
+  bounds:
+  - 772
+  - 954
+  - 196
+  - 19
+  content:
+    text: Intel / NeurIPS · 12.06
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: story-06-rule
+  elementType: line
+  bounds:
+  - 112
+  - 977
+  - 912
+  - 2
+  viewBox:
+  - 912
+  - 2
+  points: 0,1 912,1
+  curve: sharp
+  border:
+    style: solid
+    width: 0.8
+    color: $line
+- elementId: story-07-badge
+  elementType: shape
+  bounds:
+  - 52
+  - 992
+  - 28
+  - 28
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $green
+- elementId: story-07-index
+  elementType: text
+  bounds:
+  - 52
+  - 997
+  - 28
+  - 18
+  content:
+    text: '07'
+    fontSize: 13
+    color: $white
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: story-07-paragraph
+  elementType: text
+  bounds:
+  - 112
+  - 990
+  - 856
+  - 60
+  content:
+    text: <p><span style="font-size:24px;color:$green"><strong>高通 QuLM-ST｜眼镜上跑实时翻译</strong></span><span style="color:$ink">　NeurIPS 现场展示 71M 模型与端侧语音识别串联，英中双向翻译在智能眼镜上完成，无需云端；目前属于研究演示。</span></p>
+    fontSize: 20
+    color: $ink
+    fontFamily: MiSans
+    lineHeight: 1.28
+    align:
+    - left
+    - top
+    wrap: true
+- elementId: story-07-takeaway
+  elementType: text
+  bounds:
+  - 112
+  - 1052
+  - 640
+  - 21
+  content:
+    text: <p><span style="color:$blue"><strong>端侧翻译｜</strong></span><span style="color:$green">用开源模型做离线原型，记录首句时延、内存与翻译错误率。</span></p>
+    fontSize: 16
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: story-07-source
+  elementType: text
+  bounds:
+  - 772
+  - 1054
+  - 196
+  - 19
+  content:
+    text: Qualcomm · 12.06
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: story-07-rule
+  elementType: line
+  bounds:
+  - 112
+  - 1077
+  - 912
+  - 2
+  viewBox:
+  - 912
+  - 2
+  points: 0,1 912,1
+  curve: sharp
+  border:
+    style: solid
+    width: 0.8
+    color: $line
+- elementId: story-08-badge
+  elementType: shape
+  bounds:
+  - 52
+  - 1092
+  - 28
+  - 28
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $green
+- elementId: story-08-index
+  elementType: text
+  bounds:
+  - 52
+  - 1097
+  - 28
+  - 18
+  content:
+    text: 08
+    fontSize: 13
+    color: $white
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: story-08-paragraph
+  elementType: text
+  bounds:
+  - 112
+  - 1090
+  - 856
+  - 60
+  content:
+    text: <p><span style="font-size:24px;color:$green"><strong>GitHub Copilot｜Agent 可操作浏览器</strong></span><span style="color:$ink">　VS Code 的 Browser Use 预览可让 Agent 操作 Chrome/Edge 检查网页、截图；涉及登录和敏感步骤仍需人工完成。</span></p>
+    fontSize: 20
+    color: $ink
+    fontFamily: MiSans
+    lineHeight: 1.28
+    align:
+    - left
+    - top
+    wrap: true
+- elementId: story-08-takeaway
+  elementType: text
+  bounds:
+  - 112
+  - 1152
+  - 640
+  - 21
+  content:
+    text: <p><span style="color:$blue"><strong>网页Agent｜</strong></span><span style="color:$green">先修复无名按钮与状态，再试 WebMCP 工具，对比两类调用成功率。</span></p>
+    fontSize: 16
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: story-08-source
+  elementType: text
+  bounds:
+  - 772
+  - 1154
+  - 196
+  - 19
+  content:
+    text: GitHub · 12.04
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: story-08-rule
+  elementType: line
+  bounds:
+  - 112
+  - 1177
+  - 912
+  - 2
+  viewBox:
+  - 912
+  - 2
+  points: 0,1 912,1
+  curve: sharp
+  border:
+    style: solid
+    width: 0.8
+    color: $line
+- elementId: group-2-wash
+  elementType: shape
+  bounds:
+  - 40
+  - 1206
+  - 1000
+  - 62
+  shapeName: rect
+  fill:
+    type: solid
+    color: $tintGreen
+- elementId: group-2-edge
+  elementType: shape
+  bounds:
+  - 40
+  - 1206
+  - 6
+  - 62
+  shapeName: rect
+  fill:
+    type: solid
+    color: $green
+- elementId: group-2-icon
+  elementType: icon
+  bounds:
+  - 56
+  - 1218
+  - 28
+  - 28
+  iconName: fas:microchip
+  fill:
+    type: solid
+    color: $green
+- elementId: group-2-number
+  elementType: text
+  bounds:
+  - 96
+  - 1214
+  - 62
+  - 40
+  content:
+    text: '02'
+    fontSize: 32
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+    bold: true
+- elementId: group-2-title
+  elementType: text
+  bounds:
+  - 166
+  - 1216
+  - 340
+  - 38
+  content:
+    text: 国内头部与开源前沿
+    fontSize: 27
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+    bold: true
+- elementId: group-2-english
+  elementType: text
+  bounds:
+  - 520
+  - 1226
+  - 280
+  - 22
+  content:
+    text: CHINA · 12.03—12.04
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: group-2-count
+  elementType: text
+  bounds:
+  - 814
+  - 1224
+  - 210
+  - 24
+  content:
+    text: 4 条
+    fontSize: 17
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: group-2-rule
+  elementType: line
+  bounds:
+  - 56
+  - 1264
+  - 968
+  - 2
+  viewBox:
+  - 968
+  - 2
+  points: 0,1 968,1
+  curve: sharp
+  border:
+    style: solid
+    width: 1.5
+    color: $green
+- elementId: story-09-badge
+  elementType: shape
+  bounds:
+  - 52
+  - 1280
+  - 28
+  - 28
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $green
+- elementId: story-09-index
+  elementType: text
+  bounds:
+  - 52
+  - 1285
+  - 28
+  - 18
+  content:
+    text: 09
+    fontSize: 13
+    color: $white
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: story-09-paragraph
+  elementType: text
+  bounds:
+  - 112
+  - 1278
+  - 856
+  - 60
+  content:
+    text: <p><span style="font-size:24px;color:$green"><strong>阿里 Qwen4｜开放权重与百万上下文</strong></span><span style="color:$ink">　支持文本、图像、视频和百万上下文，Apache 2.0 开放权重；主网络 35B、每步约 3B 激活，多种本地与云端框架可用。</span></p>
+    fontSize: 20
+    color: $ink
+    fontFamily: MiSans
+    lineHeight: 1.28
+    align:
+    - left
+    - top
+    wrap: true
+- elementId: story-09-takeaway
+  elementType: text
+  bounds:
+  - 112
+  - 1340
+  - 640
+  - 21
+  content:
+    text: <p><span style="color:$blue"><strong>本地多模态｜</strong></span><span style="color:$green">给私有课程资料做图文问答，记录内存、时延、正确率与单次成本。</span></p>
+    fontSize: 16
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: story-09-source
+  elementType: text
+  bounds:
+  - 772
+  - 1342
+  - 196
+  - 19
+  content:
+    text: Qwen 模型卡 · 12.04
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: story-09-rule
+  elementType: line
+  bounds:
+  - 112
+  - 1365
+  - 912
+  - 2
+  viewBox:
+  - 912
+  - 2
+  points: 0,1 912,1
+  curve: sharp
+  border:
+    style: solid
+    width: 0.8
+    color: $line
+- elementId: story-10-badge
+  elementType: shape
+  bounds:
+  - 52
+  - 1380
+  - 28
+  - 28
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $green
+- elementId: story-10-index
+  elementType: text
+  bounds:
+  - 52
+  - 1385
+  - 28
+  - 18
+  content:
+    text: '10'
+    fontSize: 13
+    color: $white
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: story-10-paragraph
+  elementType: text
+  bounds:
+  - 112
+  - 1378
+  - 856
+  - 60
+  content:
+    text: <p><span style="font-size:24px;color:$green"><strong>面壁 MiniCPM5｜把 Agent 带到手机电脑</strong></span><span style="color:$ink">　15B 总参数、2.5B 激活，开放权重并支持本地工具调用和编程 Agent；官方展示 iPhone 运行，速度与设备和量化有关。</span></p>
+    fontSize: 20
+    color: $ink
+    fontFamily: MiSans
+    lineHeight: 1.28
+    align:
+    - left
+    - top
+    wrap: true
+- elementId: story-10-takeaway
+  elementType: text
+  bounds:
+  - 112
+  - 1440
+  - 640
+  - 21
+  content:
+    text: <p><span style="color:$blue"><strong>端侧工具｜</strong></span><span style="color:$green">做离线文件助手，只开放白名单工具，测试越权、内存与任务成功率。</span></p>
+    fontSize: 16
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: story-10-source
+  elementType: text
+  bounds:
+  - 772
+  - 1442
+  - 196
+  - 19
+  content:
+    text: OpenBMB 模型卡 · 12.03
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: story-10-rule
+  elementType: line
+  bounds:
+  - 112
+  - 1465
+  - 912
+  - 2
+  viewBox:
+  - 912
+  - 2
+  points: 0,1 912,1
+  curve: sharp
+  border:
+    style: solid
+    width: 0.8
+    color: $line
+- elementId: story-11-badge
+  elementType: shape
+  bounds:
+  - 52
+  - 1480
+  - 28
+  - 28
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $green
+- elementId: story-11-index
+  elementType: text
+  bounds:
+  - 52
+  - 1485
+  - 28
+  - 18
+  content:
+    text: '11'
+    fontSize: 13
+    color: $white
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: story-11-paragraph
+  elementType: text
+  bounds:
+  - 112
+  - 1478
+  - 856
+  - 60
+  content:
+    text: <p><span style="font-size:24px;color:$green"><strong>MiniMax M4｜冲击长程编程与多模态</strong></span><span style="color:$ink">　总参数 2.74T、每步 66B 激活、百万上下文，技术报告强调多种芯片上的推理效率；当前 API 可用，权重仍待发布。</span></p>
+    fontSize: 20
+    color: $ink
+    fontFamily: MiSans
+    lineHeight: 1.28
+    align:
+    - left
+    - top
+    wrap: true
+- elementId: story-11-takeaway
+  elementType: text
+  bounds:
+  - 112
+  - 1540
+  - 640
+  - 21
+  content:
+    text: <p><span style="color:$blue"><strong>任务选型｜</strong></span><span style="color:$green">用同一批编程任务比较推理档位，记录通过率、总 token、重试与费用。</span></p>
+    fontSize: 16
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: story-11-source
+  elementType: text
+  bounds:
+  - 772
+  - 1542
+  - 196
+  - 19
+  content:
+    text: MiniMax GitHub · 12.03
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: story-11-rule
+  elementType: line
+  bounds:
+  - 112
+  - 1565
+  - 912
+  - 2
+  viewBox:
+  - 912
+  - 2
+  points: 0,1 912,1
+  curve: sharp
+  border:
+    style: solid
+    width: 0.8
+    color: $line
+- elementId: story-12-badge
+  elementType: shape
+  bounds:
+  - 52
+  - 1580
+  - 28
+  - 28
+  shapeName: ellipse
+  fill:
+    type: solid
+    color: $green
+- elementId: story-12-index
+  elementType: text
+  bounds:
+  - 52
+  - 1585
+  - 28
+  - 18
+  content:
+    text: '12'
+    fontSize: 13
+    color: $white
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - center
+    - top
+    wrap: false
+    bold: true
+- elementId: story-12-paragraph
+  elementType: text
+  bounds:
+  - 112
+  - 1578
+  - 856
+  - 60
+  content:
+    text: <p><span style="font-size:24px;color:$green"><strong>星辰 Xing4.1｜国产芯片训练并开放体验</strong></span><span style="color:$ink">　12 月 4 日对外发布并开放体验；权重此前已公开，285B 总参数、17B 激活，使用昇腾 910C 和 MindSpore 训练。</span></p>
+    fontSize: 20
+    color: $ink
+    fontFamily: MiSans
+    lineHeight: 1.28
+    align:
+    - left
+    - top
+    wrap: true
+- elementId: story-12-takeaway
+  elementType: text
+  bounds:
+  - 112
+  - 1640
+  - 640
+  - 21
+  content:
+    text: <p><span style="color:$blue"><strong>国产适配｜</strong></span><span style="color:$green">先用 API 做长文档任务；有算力再复现 vLLM-Ascend，记录版本与吞吐。</span></p>
+    fontSize: 16
+    color: $green
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - left
+    - top
+    wrap: false
+- elementId: story-12-source
+  elementType: text
+  bounds:
+  - 772
+  - 1642
+  - 196
+  - 19
+  content:
+    text: 模型卡 / IT之家 · 12.04
+    fontSize: 14
+    color: $muted
+    fontFamily: MiSans
+    lineHeight: 1.3
+    align:
+    - right
+    - top
+    wrap: false
+- elementId: story-12-rule
+  elementType: line
+  bounds:
+  - 112
+  - 1665
+  - 912
+  - 2
+  viewBox:
+  - 912
+  - 2
+  points: 0,1 912,1
+  curve: sharp
+  border:
+    style: solid
+    width: 0.8
+    color: $line
 - elementId: footer-rule
   elementType: line
   bounds:
@@ -302,7 +1694,7 @@ elements:
   - 420
   - 26
   content:
-    text: 科技编辑部
+    text: 麦趣社 · 找到自己，做到极致
     fontSize: 17
     color: $green
     fontFamily: MiSans
@@ -320,7 +1712,7 @@ elements:
   - 444
   - 26
   content:
-    text: 下期 · 待定
+    text: NEXT · 产品与商业日报
     fontSize: 17
     color: $green
     fontFamily: MiSans
@@ -338,7 +1730,7 @@ elements:
   - 968
   - 68
   content:
-    text: 原文和核验记录见研究底稿
+    text: 信源：Cursor、OpenAI、Anthropic、NeurIPS、GitHub、Playwright、WebMCP、Qwen、OpenBMB、MiniMax、中国电信等｜应用与趋势依据见研究底稿
     fontSize: 15
     color: $muted
     fontFamily: MiSans
